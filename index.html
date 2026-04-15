@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Paking 💗</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+    .page {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .active {
+        display: flex;
+    }
+    .main-text {
+        font-family: "Times New Roman", serif;
+        font-weight: bold;
+        font-size: 2rem;
+        color: black;
+    }
+    .sub-text {
+        font-family: Arial, sans-serif;
+        margin-top: 10px;
+        color: black;
+    }
+    button {
+        margin: 10px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        background: white;
+    }
+    .confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        font-size: 20px;
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="ako-nalang-kasi.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page1" class="page active" onclick="nextPage()">
+    <div class="main-text">Hi Paking! My Sea Urchin 🥰</div>
+    <div class="sub-text">tap anywhere</div>
+</div>
+
+<div id="page2" class="page" onclick="nextPage()">
+    <div class="main-text">kanang kuan ba</div>
+    <div class="sub-text">tap anywhere</div>
+</div>
+
+<div id="page3" class="page" onclick="nextPage()">
+    <div class="main-text">kuan gani ba</div>
+    <div class="sub-text">tap anywhere</div>
+</div>
+
+<div id="page4" class="page" onclick="nextPage()">
+    <div class="main-text">kanang kuan</div>
+    <div class="sub-text">tap anywhere</div>
+</div>
+
+<div id="page5" class="page">
+    <div class="main-text">do you want to know something? 🥺</div>
+    <button onclick="yesClick()">yes 💗</button>
+    <button id="noBtn" onmouseover="moveButton()">no 😝</button>
+</div>
+
+<div id="page6" class="page">
+    <div class="main-text">ako na lang kasi. ug ako nalang diay paking? 🥺💖</div>
+    <button onclick="nextPage()">dili lang 😢</button>
+</div>
+
+<div id="page7" class="page">
+    <div class="main-text">sure ka? luoy nakaayo ko diri 🥺</div>
+    <button onclick="nextPage()">sure ko, dili ko nimo 😭</button>
+</div>
+
+<div id="page8" class="page">
+    <div class="main-text">press 1 kung crush ko nimo 💗</div>
+    <button onclick="win()">1 😍</button>
+    <button id="btn2" onclick="avoid()">2 😝</button>
+</div>
+
+<div id="page9" class="page">
+    <div class="main-text">yehey! chat me na miss u poh,,..!! 💖💖</div>
+</div>
+
+<script>
+let currentPage = 1;
+let hoverCount = 0;
+
+function nextPage() {
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+    confetti();
+}
+
+function yesClick() {
+    document.getElementById("bgMusic").play();
+    nextPage();
+}
+
+function moveButton() {
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function avoid() {
+    let btn = document.getElementById("btn2");
+    if (hoverCount < 5) {
+        btn.style.position = "absolute";
+        btn.style.top = Math.random() * window.innerHeight + "px";
+        btn.style.left = Math.random() * window.innerWidth + "px";
+        hoverCount++;
+    } else {
+        btn.style.display = "none";
+    }
+}
+
+function win() {
+    document.getElementById("page8").classList.remove("active");
+    document.getElementById("page9").classList.add("active");
+    confetti();
+}
+
+function confetti() {
+    for (let i = 0; i < 20; i++) {
+        let el = document.createElement("div");
+        el.className = "confetti";
+        el.innerHTML = ["💗","💖","🥺","😍","💘"][Math.floor(Math.random()*5)];
+        el.style.left = Math.random()*100 + "vw";
+        el.style.animationDuration = (Math.random()*2+2)+"s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
